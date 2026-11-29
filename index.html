@@ -1,0 +1,1456 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>EduLib Mobile</title>
+
+<!-- Alpine.js -->
+<script defer src="https://cdn.jsdelivr.net/npm/alpinejs@3.x.x/dist/cdn.min.js"></script>
+
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Nunito:wght@400;500;600;700;800&display=swap');
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+body {
+  font-family: 'Nunito', sans-serif;
+  background: #eef3f8;
+  color: #26344a;
+}
+
+button, input, select {
+  font-family: inherit;
+}
+
+button {
+  cursor: pointer;
+  border: none;
+}
+
+.app {
+  max-width: 480px;
+  min-height: 100vh;
+  margin: auto;
+  background: #f7f9fc;
+  position: relative;
+  padding-bottom: 90px;
+}
+
+.header {
+  background: #315b91;
+  color: white;
+  padding: 25px 22px 30px;
+  border-radius: 0 0 28px 28px;
+}
+
+.header-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.logo {
+  font-size: 23px;
+  font-weight: 800;
+}
+
+.logo span {
+  color: #b8d8ff;
+}
+
+.header small {
+  opacity: .85;
+}
+
+.profile-circle {
+  background: #d8e9ff;
+  color: #315b91;
+  width: 42px;
+  height: 42px;
+  border-radius: 50%;
+  display: grid;
+  place-items: center;
+  font-weight: 800;
+  font-size: 17px;
+}
+
+.greeting {
+  margin-top: 25px;
+}
+
+.greeting h2 {
+  font-size: 23px;
+  margin: 5px 0;
+}
+
+.greeting p {
+  opacity: .85;
+  font-size: 13px;
+}
+
+.search-box {
+  margin-top: 20px;
+  background: white;
+  border-radius: 13px;
+  display: flex;
+  align-items: center;
+  padding: 0 14px;
+  gap: 10px;
+}
+
+.search-box input {
+  width: 100%;
+  border: none;
+  outline: none;
+  padding: 14px 0;
+  font-size: 14px;
+  color: #26344a;
+  background: transparent;
+}
+
+.content {
+  padding: 20px;
+}
+
+.section-title {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin: 20px 0 13px;
+}
+
+.section-title h3 {
+  font-size: 17px;
+  font-weight: 800;
+}
+
+.section-title small {
+  color: #6483a9;
+  cursor: pointer;
+}
+
+.stats {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 12px;
+}
+
+.stat-card {
+  background: white;
+  border-radius: 16px;
+  padding: 17px;
+  box-shadow: 0 3px 12px #dce5ef50;
+}
+
+.stat-icon {
+  font-size: 24px;
+}
+
+.stat-card h2 {
+  font-size: 25px;
+  margin: 8px 0 2px;
+  color: #315b91;
+}
+
+.stat-card p {
+  color: #8190a4;
+  font-size: 12px;
+}
+
+.banner {
+  background: linear-gradient(135deg, #dcecff, #eff6ff);
+  border-radius: 18px;
+  padding: 20px;
+  margin-top: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.banner h3 {
+  font-size: 17px;
+  color: #315b91;
+}
+
+.banner p {
+  font-size: 12px;
+  color: #6382a5;
+  margin-top: 5px;
+}
+
+.banner-icon {
+  font-size: 42px;
+}
+
+.book-list {
+  display: flex;
+  flex-direction: column;
+  gap: 12px;
+}
+
+.book-card {
+  background: white;
+  border-radius: 16px;
+  padding: 15px;
+  display: flex;
+  gap: 13px;
+  box-shadow: 0 3px 10px #dce5ef50;
+}
+
+.book-cover {
+  width: 75px;
+  height: 100px;
+  border-radius: 10px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: 34px;
+  color: white;
+}
+
+.cover-blue { background: #5787c5; }
+.cover-orange { background: #e7a66c; }
+.cover-green { background: #6caa91; }
+.cover-purple { background: #9384c8; }
+.cover-red { background: #d77f86; }
+.cover-teal { background: #5ba9ad; }
+
+.book-info {
+  flex: 1;
+}
+
+.book-info h4 {
+  font-size: 14px;
+  margin-bottom: 4px;
+}
+
+.book-info p {
+  font-size: 12px;
+  color: #8492a5;
+  margin-bottom: 5px;
+}
+
+.book-category {
+  display: inline-block;
+  font-size: 10px;
+  background: #edf4fc;
+  color: #5279a4;
+  padding: 4px 8px;
+  border-radius: 20px;
+  margin: 3px 0 7px;
+}
+
+.stock {
+  font-size: 11px;
+  font-weight: 700;
+  color: #4c9873;
+}
+
+.stock.empty {
+  color: #d26b6b;
+}
+
+.primary-btn {
+  background: #315b91;
+  color: white;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-size: 12px;
+  font-weight: 700;
+  margin-top: 9px;
+}
+
+.primary-btn:disabled {
+  background: #cbd5e1;
+  cursor: not-allowed;
+}
+
+.secondary-btn {
+  background: #edf4fc;
+  color: #315b91;
+  border-radius: 10px;
+  padding: 10px 14px;
+  font-weight: 700;
+  font-size: 12px;
+}
+
+.page-title {
+  padding: 23px 20px 5px;
+}
+
+.page-title h2 {
+  font-size: 21px;
+}
+
+.page-title p {
+  font-size: 13px;
+  color: #8b98a9;
+  margin-top: 4px;
+}
+
+.circulation-card {
+  background: white;
+  border-radius: 15px;
+  padding: 16px;
+  margin-bottom: 12px;
+  box-shadow: 0 3px 10px #dce5ef50;
+}
+
+.circulation-card h4 {
+  font-size: 15px;
+  margin-bottom: 6px;
+}
+
+.circulation-card p {
+  color: #8492a5;
+  font-size: 12px;
+  margin: 4px 0;
+}
+
+.status {
+  display: inline-block;
+  padding: 5px 9px;
+  border-radius: 20px;
+  font-size: 10px;
+  font-weight: 800;
+  margin: 8px 0;
+}
+
+.status.borrowed {
+  background: #fff3dc;
+  color: #bd842e;
+}
+
+.status.returned {
+  background: #e4f6eb;
+  color: #45916b;
+}
+
+.status.late {
+  background: #ffe5e5;
+  color: #cf5555;
+}
+
+.bottom-nav {
+  position: fixed;
+  bottom: 0;
+  width: 100%;
+  max-width: 480px;
+  background: white;
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  padding: 11px 5px 16px;
+  border-top: 1px solid #e8edf3;
+  z-index: 20;
+}
+
+.nav-btn {
+  background: transparent;
+  color: #9aa8ba;
+  font-size: 11px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 4px;
+}
+
+.nav-btn .icon {
+  font-size: 21px;
+}
+
+.nav-btn.active {
+  color: #315b91;
+  font-weight: 800;
+}
+
+.form-container {
+  padding: 25px 20px;
+}
+
+.form-card {
+  background: white;
+  padding: 24px 20px;
+  border-radius: 20px;
+  box-shadow: 0 5px 20px #dce5ef70;
+}
+
+.form-card h2 {
+  color: #315b91;
+  font-size: 23px;
+  margin-bottom: 5px;
+}
+
+.form-card > p {
+  color: #8997a8;
+  font-size: 13px;
+  margin-bottom: 20px;
+}
+
+.form-group {
+  margin-bottom: 14px;
+}
+
+.form-group label {
+  font-size: 12px;
+  font-weight: 800;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.form-group input,
+.form-group select {
+  width: 100%;
+  padding: 13px;
+  border: 1px solid #e1e8f0;
+  border-radius: 10px;
+  outline: none;
+  background: #f9fbfd;
+  font-size: 13px;
+}
+
+.form-group input:focus,
+.form-group select:focus {
+  border-color: #6b96c5;
+}
+
+.full-btn {
+  width: 100%;
+  background: #315b91;
+  color: white;
+  padding: 14px;
+  border-radius: 11px;
+  font-size: 14px;
+  font-weight: 800;
+  margin-top: 7px;
+}
+
+.form-switch {
+  text-align: center;
+  margin-top: 17px;
+  font-size: 12px;
+  color: #8290a2;
+}
+
+.form-switch span {
+  color: #315b91;
+  font-weight: 800;
+  cursor: pointer;
+}
+
+.alert {
+  padding: 11px;
+  border-radius: 10px;
+  margin-bottom: 13px;
+  font-size: 12px;
+  background: #fff1f1;
+  color: #c45656;
+}
+
+.alert.success {
+  background: #e9f8ee;
+  color: #438b60;
+}
+
+.profile-card {
+  background: white;
+  border-radius: 18px;
+  padding: 23px;
+  text-align: center;
+  box-shadow: 0 3px 12px #dce5ef50;
+}
+
+.profile-big {
+  width: 75px;
+  height: 75px;
+  border-radius: 50%;
+  background: #dcecff;
+  color: #315b91;
+  display: grid;
+  place-items: center;
+  font-size: 30px;
+  font-weight: 800;
+  margin: auto auto 13px;
+}
+
+.profile-card h3 {
+  font-size: 19px;
+}
+
+.profile-card p {
+  color: #8795a7;
+  font-size: 13px;
+  margin-top: 5px;
+}
+
+.profile-details {
+  text-align: left;
+  margin-top: 20px;
+  border-top: 1px solid #eef1f5;
+  padding-top: 15px;
+}
+
+.profile-details p {
+  margin: 10px 0;
+  color: #526176;
+}
+
+.danger-btn {
+  width: 100%;
+  background: #fff0f0;
+  color: #ce5b5b;
+  border-radius: 10px;
+  padding: 13px;
+  font-weight: 800;
+  margin-top: 20px;
+}
+
+.empty-state {
+  text-align: center;
+  padding: 35px 15px;
+  color: #94a3b8;
+  font-size: 13px;
+}
+
+.empty-state .icon {
+  font-size: 38px;
+  margin-bottom: 8px;
+}
+
+.modal-bg {
+  position: fixed;
+  inset: 0;
+  background: #14243b80;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  padding: 20px;
+  z-index: 50;
+}
+
+.modal {
+  width: 100%;
+  max-width: 440px;
+  background: white;
+  border-radius: 20px;
+  padding: 22px;
+  max-height: 90vh;
+  overflow-y: auto;
+}
+
+.modal h3 {
+  font-size: 18px;
+  margin-bottom: 10px;
+}
+
+.modal p {
+  color: #8391a3;
+  font-size: 13px;
+  margin: 6px 0;
+}
+
+.modal-actions {
+  display: flex;
+  gap: 10px;
+  margin-top: 18px;
+}
+
+.modal-actions button {
+  flex: 1;
+}
+
+.toast {
+  position: fixed;
+  top: 15px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: #315b91;
+  color: white;
+  padding: 13px 18px;
+  border-radius: 12px;
+  z-index: 100;
+  width: calc(100% - 30px);
+  max-width: 440px;
+  box-shadow: 0 5px 20px #0002;
+  font-size: 13px;
+}
+
+@media (min-width: 481px) {
+  body {
+    padding: 15px 0;
+  }
+
+  .app {
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: 0 10px 40px #cbd5e180;
+  }
+
+  .bottom-nav {
+    bottom: 15px;
+    border-radius: 0 0 20px 20px;
+  }
+}
+</style>
+</head>
+
+<body>
+
+<div class="app" x-data="eduLib()" x-init="init()">
+
+<!-- LOGIN -->
+<template x-if="screen === 'login'">
+  <div class="form-container">
+    <div class="form-card">
+      <div style="font-size:45px;margin-bottom:10px">📚</div>
+      <h2>EduLib Mobile</h2>
+      <p>Perpustakaan digital sekolahmu</p>
+
+      <div class="alert" x-show="message" x-text="message"></div>
+
+      <form @submit.prevent="login()">
+        <div class="form-group">
+          <label>Username</label>
+          <input type="text" x-model="loginForm.username"
+                 placeholder="Masukkan username" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" x-model="loginForm.password"
+                 placeholder="Masukkan password" required>
+        </div>
+
+        <button class="full-btn">Login</button>
+      </form>
+
+      <div class="form-switch">
+        Belum punya akun?
+        <span @click="screen='register';message=''">Daftar sekarang</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- REGISTER -->
+<template x-if="screen === 'register'">
+  <div class="form-container">
+    <div class="form-card">
+      <div style="font-size:40px;margin-bottom:10px">📝</div>
+      <h2>Buat Akun</h2>
+      <p>Daftar untuk menggunakan EduLib</p>
+
+      <div class="alert" x-show="message" x-text="message"></div>
+
+      <form @submit.prevent="register()">
+        <div class="form-group">
+          <label>Nama Lengkap</label>
+          <input x-model="registerForm.nama" placeholder="Nama lengkap" required>
+        </div>
+
+        <div class="form-group">
+          <label>NIS / Nomor Induk</label>
+          <input x-model="registerForm.nis" placeholder="Nomor induk" required>
+        </div>
+
+        <div class="form-group">
+          <label>Kelas</label>
+          <input x-model="registerForm.kelas" placeholder="Contoh: XII RPL 2" required>
+        </div>
+
+        <div class="form-group">
+          <label>Username</label>
+          <input x-model="registerForm.username" placeholder="Buat username" required>
+        </div>
+
+        <div class="form-group">
+          <label>Password</label>
+          <input type="password" x-model="registerForm.password"
+                 placeholder="Buat password" minlength="4" required>
+        </div>
+
+        <button class="full-btn">Daftar Akun</button>
+      </form>
+
+      <div class="form-switch">
+        Sudah punya akun?
+        <span @click="screen='login';message=''">Login</span>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- HOME -->
+<template x-if="screen === 'home'">
+  <div>
+    <div class="header">
+      <div class="header-top">
+        <div>
+          <div class="logo">Edu<span>Lib</span> 📚</div>
+          <small>Mobile Library</small>
+        </div>
+
+        <div class="profile-circle"
+             x-text="currentUser?.nama?.charAt(0).toUpperCase() || 'U'"></div>
+      </div>
+
+      <div class="greeting">
+        <p>Selamat datang,</p>
+        <h2 x-text="currentUser?.nama || 'Pengguna'"></h2>
+        <p>Temukan buku favoritmu hari ini ✨</p>
+      </div>
+
+      <div class="search-box">
+        <span>🔎</span>
+        <input placeholder="Cari judul, penulis, kategori..."
+               x-model="keyword"
+               @input="activeTab='katalog'">
+      </div>
+    </div>
+
+    <div class="content">
+      <div class="stats">
+        <div class="stat-card">
+          <div class="stat-icon">📚</div>
+          <h2 x-text="books.length"></h2>
+          <p>Total koleksi buku</p>
+        </div>
+
+        <div class="stat-card">
+          <div class="stat-icon">📖</div>
+          <h2 x-text="myBorrowed().length"></h2>
+          <p>Buku sedang dipinjam</p>
+        </div>
+      </div>
+
+      <div class="banner">
+        <div>
+          <h3>Selamat Membaca!</h3>
+          <p>Ilmu adalah jendela dunia.</p>
+        </div>
+        <div class="banner-icon">🌟</div>
+      </div>
+
+      <div class="section-title">
+        <h3>Buku Pilihan</h3>
+        <small @click="activeTab='katalog'">Lihat semua →</small>
+      </div>
+
+      <div class="book-list">
+        <template x-for="book in books.slice(0,3)" :key="book.id">
+          <div class="book-card">
+            <div class="book-cover" :class="book.cover">
+              <span x-text="book.icon"></span>
+            </div>
+
+            <div class="book-info">
+              <h4 x-text="book.judul"></h4>
+              <p x-text="book.penulis"></p>
+              <span class="book-category" x-text="book.kategori"></span>
+              <div class="stock"
+                   :class="{empty:book.stok<=0}"
+                   x-text="'Stok tersedia: '+book.stok"></div>
+
+              <button class="primary-btn"
+                      @click="showDetail(book)">
+                Detail Buku
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- KATALOG -->
+<template x-if="screen === 'katalog'">
+  <div>
+    <div class="page-title">
+      <h2>Katalog Buku 📚</h2>
+      <p>Temukan buku yang ingin kamu baca.</p>
+    </div>
+
+    <div class="content">
+      <div class="search-box" style="border:1px solid #e3eaf2">
+        <span>🔎</span>
+        <input x-model="keyword" placeholder="Cari buku...">
+      </div>
+
+      <div class="section-title">
+        <h3>Daftar Buku</h3>
+        <small x-text="filteredBooks().length+' buku'"></small>
+      </div>
+
+      <div class="book-list">
+        <template x-for="book in filteredBooks()" :key="book.id">
+          <div class="book-card">
+            <div class="book-cover" :class="book.cover">
+              <span x-text="book.icon"></span>
+            </div>
+
+            <div class="book-info">
+              <h4 x-text="book.judul"></h4>
+              <p x-text="'Penulis: '+book.penulis"></p>
+              <span class="book-category" x-text="book.kategori"></span>
+              <div class="stock"
+                   :class="{empty:book.stok<=0}"
+                   x-text="'Stok: '+book.stok+'/'+book.total"></div>
+
+              <button class="primary-btn"
+                      @click="showDetail(book)">
+                Detail / Pinjam
+              </button>
+            </div>
+          </div>
+        </template>
+      </div>
+
+      <div class="empty-state" x-show="filteredBooks().length===0">
+        <div class="icon">🔎</div>
+        Buku tidak ditemukan.
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- SIRKULASI -->
+<template x-if="screen === 'sirkulasi'">
+  <div>
+    <div class="page-title">
+      <h2>Sirkulasi 📋</h2>
+      <p>Riwayat peminjaman dan pengembalian buku.</p>
+    </div>
+
+    <div class="content">
+      <template x-for="item in myCirculations()" :key="item.id">
+        <div class="circulation-card">
+          <h4 x-text="item.judul"></h4>
+          <p x-text="'Kode buku: '+item.kode"></p>
+          <p x-text="'Tanggal pinjam: '+formatDate(item.tanggalPinjam)"></p>
+          <p x-text="'Jatuh tempo: '+formatDate(item.jatuhTempo)"></p>
+
+          <span class="status"
+                :class="item.status==='DIPINJAM'?'borrowed':'returned'"
+                x-text="item.status"></span>
+
+          <template x-if="item.status==='DIPINJAM'">
+            <div>
+              <p>
+                <strong x-text="lateDays(item)>0
+                  ? 'Terlambat '+lateDays(item)+' hari'
+                  : 'Belum terlambat'"></strong>
+              </p>
+
+              <p x-show="lateDays(item)>0"
+                 style="color:#ce5b5b;font-weight:800"
+                 x-text="'Estimasi denda: '+rupiah(lateDays(item)*2000)"></p>
+
+              <button class="primary-btn"
+                      @click="returnBook(item.id)">
+                Kembalikan Buku
+              </button>
+            </div>
+          </template>
+
+          <template x-if="item.status==='DIKEMBALIKAN'">
+            <div>
+              <p x-text="'Tanggal kembali: '+formatDate(item.tanggalKembali)"></p>
+              <p x-show="item.denda>0"
+                 style="color:#ce5b5b"
+                 x-text="'Denda: '+rupiah(item.denda)"></p>
+              <p x-show="item.denda===0"
+                 style="color:#45916b">
+                Tidak ada denda 🎉
+              </p>
+            </div>
+          </template>
+        </div>
+      </template>
+
+      <div class="empty-state" x-show="myCirculations().length===0">
+        <div class="icon">📖</div>
+        Belum ada riwayat peminjaman.
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- PROFIL -->
+<template x-if="screen === 'profil'">
+  <div>
+    <div class="page-title">
+      <h2>Profil Saya 👤</h2>
+      <p>Informasi akun pengguna.</p>
+    </div>
+
+    <div class="content">
+      <div class="profile-card">
+        <div class="profile-big"
+             x-text="currentUser?.nama?.charAt(0).toUpperCase() || 'U'"></div>
+
+        <h3 x-text="currentUser?.nama"></h3>
+        <p x-text="currentUser?.kelas"></p>
+
+        <div class="profile-details">
+          <p><strong>NIS:</strong> <span x-text="currentUser?.nis"></span></p>
+          <p><strong>Username:</strong> <span x-text="currentUser?.username"></span></p>
+          <p><strong>Kelas:</strong> <span x-text="currentUser?.kelas"></span></p>
+          <p><strong>Buku dipinjam:</strong> <span x-text="myBorrowed().length"></span></p>
+        </div>
+
+        <button class="danger-btn" @click="logout()">
+          Keluar dari Akun
+        </button>
+      </div>
+    </div>
+  </div>
+</template>
+
+<!-- NAVIGASI BAWAH -->
+<template x-if="['home','katalog','sirkulasi','profil'].includes(screen)">
+  <div class="bottom-nav">
+    <button class="nav-btn" :class="{active:screen==='home'}"
+            @click="screen='home';keyword=''">
+      <span class="icon">🏠</span>
+      Home
+    </button>
+
+    <button class="nav-btn" :class="{active:screen==='katalog'}"
+            @click="screen='katalog'">
+      <span class="icon">📚</span>
+      Katalog
+    </button>
+
+    <button class="nav-btn" :class="{active:screen==='sirkulasi'}"
+            @click="screen='sirkulasi'">
+      <span class="icon">📋</span>
+      Sirkulasi
+    </button>
+
+    <button class="nav-btn" :class="{active:screen==='profil'}"
+            @click="screen='profil'">
+      <span class="icon">👤</span>
+      Profil
+    </button>
+  </div>
+</template>
+
+<!-- MODAL DETAIL BUKU -->
+<div class="modal-bg" x-show="detailBook" x-transition
+     style="display:none" @click.self="detailBook=null">
+
+  <div class="modal">
+    <div class="book-cover" style="width:100%;height:140px;margin-bottom:15px"
+         :class="detailBook?.cover">
+      <span style="font-size:55px" x-text="detailBook?.icon"></span>
+    </div>
+
+    <h3 x-text="detailBook?.judul"></h3>
+    <p x-text="'Kode buku: '+detailBook?.kode"></p>
+    <p x-text="'Penulis: '+detailBook?.penulis"></p>
+    <p x-text="'Kategori: '+detailBook?.kategori"></p>
+    <p x-text="'Stok tersedia: '+detailBook?.stok"></p>
+
+    <div class="modal-actions">
+      <button class="secondary-btn" @click="detailBook=null">
+        Tutup
+      </button>
+
+      <button class="primary-btn" style="margin:0"
+              :disabled="detailBook?.stok<=0"
+              @click="openBorrow(detailBook)">
+        Pinjam
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MODAL PEMINJAMAN -->
+<div class="modal
+<div class="modal-bg"
+     x-show="borrowBook"
+     x-transition
+     style="display:none"
+     @click.self="borrowBook=null">
+
+  <div class="modal">
+    <h3>📖 Form Peminjaman</h3>
+
+    <p x-text="borrowBook?.judul"></p>
+    <p x-text="'Kode: '+borrowBook?.kode"></p>
+    <p x-text="'Stok tersedia: '+borrowBook?.stok"></p>
+
+    <div class="form-group" style="margin-top:18px">
+      <label>Lama Peminjaman</label>
+
+      <select x-model="duration">
+        <option value="3">3 Hari</option>
+        <option value="7">7 Hari</option>
+        <option value="14">14 Hari</option>
+      </select>
+    </div>
+
+    <div class="modal-actions">
+      <button class="secondary-btn"
+              @click="borrowBook=null">
+        Batal
+      </button>
+
+      <button class="primary-btn"
+              style="margin:0"
+              @click="confirmBorrow()">
+        Simpan Pinjaman
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- NOTIFIKASI -->
+<div class="toast"
+     x-show="toast"
+     x-transition
+     x-text="toast"
+     style="display:none">
+</div>
+
+</div>
+
+<script>
+function eduLib() {
+  return {
+    screen: 'login',
+    activeTab: 'home',
+    message: '',
+    toast: '',
+    keyword: '',
+    currentUser: null,
+
+    loginForm: {
+      username: '',
+      password: ''
+    },
+
+    registerForm: {
+      nama: '',
+      nis: '',
+      kelas: '',
+      username: '',
+      password: ''
+    },
+
+    detailBook: null,
+    borrowBook: null,
+    duration: 7,
+
+    users: [],
+    books: [],
+    circulations: [],
+
+    init() {
+      this.users = JSON.parse(
+        localStorage.getItem('edulib_users') || '[]'
+      );
+
+      this.books = JSON.parse(
+        localStorage.getItem('edulib_books') || 'null'
+      );
+
+      this.circulations = JSON.parse(
+        localStorage.getItem('edulib_circulations') || '[]'
+      );
+
+      if (!this.books) {
+        this.books = [
+          {
+            id: 1,
+            kode: 'BK-001',
+            judul: 'Algoritma & Struktur Data',
+            penulis: 'Rinaldi Munir',
+            kategori: 'Informatika',
+            total: 6,
+            stok: 6,
+            icon: '💻',
+            cover: 'cover-blue'
+          },
+          {
+            id: 2,
+            kode: 'BK-002',
+            judul: 'Pemrograman Web Modern',
+            penulis: 'Budi Raharjo',
+            kategori: 'Rekayasa Perangkat Lunak',
+            total: 4,
+            stok: 4,
+            icon: '🌐',
+            cover: 'cover-orange'
+          },
+          {
+            id: 3,
+            kode: 'BK-003',
+            judul: 'Jaringan Komputer Terapan',
+            penulis: 'Andrew S. Tanenbaum',
+            kategori: 'Jaringan',
+            total: 5,
+            stok: 5,
+            icon: '🖧',
+            cover: 'cover-green'
+          },
+          {
+            id: 4,
+            kode: 'BK-004',
+            judul: 'Dasar-Dasar Basis Data',
+            penulis: 'Abdul Kadir',
+            kategori: 'Database',
+            total: 3,
+            stok: 3,
+            icon: '🗄️',
+            cover: 'cover-purple'
+          },
+          {
+            id: 5,
+            kode: 'BK-005',
+            judul: 'Belajar JavaScript',
+            penulis: 'Jubilee Enterprise',
+            kategori: 'Pemrograman',
+            total: 4,
+            stok: 4,
+            icon: '⚡',
+            cover: 'cover-red'
+          },
+          {
+            id: 6,
+            kode: 'BK-006',
+            judul: 'UI UX Design',
+            penulis: 'Design Team',
+            kategori: 'Desain',
+            total: 2,
+            stok: 2,
+            icon: '🎨',
+            cover: 'cover-teal'
+          }
+        ];
+
+        this.saveBooks();
+      }
+
+      const savedUser = localStorage.getItem(
+        'edulib_current'
+      );
+
+      if (savedUser) {
+        const user = JSON.parse(savedUser);
+
+        const exists = this.users.find(
+          u => u.username === user.username
+        );
+
+        if (exists) {
+          this.currentUser = exists;
+          this.screen = 'home';
+        }
+      }
+    },
+
+    saveUsers() {
+      localStorage.setItem(
+        'edulib_users',
+        JSON.stringify(this.users)
+      );
+    },
+
+    saveBooks() {
+      localStorage.setItem(
+        'edulib_books',
+        JSON.stringify(this.books)
+      );
+    },
+
+    saveCirculations() {
+      localStorage.setItem(
+        'edulib_circulations',
+        JSON.stringify(this.circulations)
+      );
+    },
+
+    register() {
+      const f = this.registerForm;
+
+      if (
+        this.users.some(
+          u => u.username.toLowerCase() ===
+          f.username.toLowerCase()
+        )
+      ) {
+        this.message = 'Username sudah digunakan.';
+        return;
+      }
+
+      if (
+        this.users.some(u => u.nis === f.nis)
+      ) {
+        this.message = 'NIS sudah terdaftar.';
+        return;
+      }
+
+      const user = {
+        id: Date.now(),
+        nama: f.nama.trim(),
+        nis: f.nis.trim(),
+        kelas: f.kelas.trim(),
+        username: f.username.trim(),
+        password: f.password
+      };
+
+      this.users.push(user);
+      this.saveUsers();
+
+      this.registerForm = {
+        nama: '',
+        nis: '',
+        kelas: '',
+        username: '',
+        password: ''
+      };
+
+      this.message =
+        'Akun berhasil dibuat. Silakan login.';
+
+      this.screen = 'login';
+    },
+
+    login() {
+      const user = this.users.find(
+        u =>
+          u.username === this.loginForm.username &&
+          u.password === this.loginForm.password
+      );
+
+      if (!user) {
+        this.message = 'Username atau password salah.';
+        return;
+      }
+
+      this.currentUser = user;
+
+      localStorage.setItem(
+        'edulib_current',
+        JSON.stringify(user)
+      );
+
+      this.message = '';
+
+      this.loginForm = {
+        username: '',
+        password: ''
+      };
+
+      this.screen = 'home';
+
+      this.showToast('Login berhasil! Selamat datang.');
+    },
+
+    logout() {
+      this.currentUser = null;
+
+      localStorage.removeItem('edulib_current');
+
+      this.screen = 'login';
+      this.message = '';
+
+      this.showToast('Kamu berhasil logout.');
+    },
+
+    filteredBooks() {
+      const k = this.keyword.toLowerCase().trim();
+
+      if (!k) return this.books;
+
+      return this.books.filter(b =>
+        b.judul.toLowerCase().includes(k) ||
+        b.penulis.toLowerCase().includes(k) ||
+        b.kode.toLowerCase().includes(k) ||
+        b.kategori.toLowerCase().includes(k)
+      );
+    },
+
+    showDetail(book) {
+      this.detailBook = book;
+    },
+
+    openBorrow(book) {
+      this.detailBook = null;
+      this.borrowBook = book;
+      this.duration = 7;
+    },
+
+    confirmBorrow() {
+      if (
+        !this.borrowBook ||
+        this.borrowBook.stok <= 0
+      ) {
+        this.showToast(
+          'Stok buku tidak tersedia.'
+        );
+        return;
+      }
+
+      const today = new Date();
+      const due = new Date();
+
+      due.setDate(
+        due.getDate() + Number(this.duration)
+      );
+
+      const circulation = {
+        id: Date.now(),
+        userId: this.currentUser.id,
+        judul: this.borrowBook.judul,
+        kode: this.borrowBook.kode,
+        bukuId: this.borrowBook.id,
+        tanggalPinjam: today.toISOString(),
+        jatuhTempo: due.toISOString(),
+        tanggalKembali: null,
+        status: 'DIPINJAM',
+        denda: 0
+      };
+
+      this.circulations.unshift(circulation);
+
+      this.borrowBook.stok--;
+
+      this.saveBooks();
+      this.saveCirculations();
+
+      this.borrowBook = null;
+      this.screen = 'sirkulasi';
+
+      this.showToast(
+        'Peminjaman berhasil disimpan!'
+      );
+    },
+
+    myCirculations() {
+      if (!this.currentUser) return [];
+
+      return this.circulations.filter(
+        c => c.userId === this.currentUser.id
+      );
+    },
+
+    myBorrowed() {
+      return this.myCirculations().filter(
+        c => c.status === 'DIPINJAM'
+      );
+    },
+
+    lateDays(item) {
+      if (
+        item.status === 'DIKEMBALIKAN'
+      ) return 0;
+
+      const due = new Date(item.jatuhTempo);
+      const now = new Date();
+
+      const diff = now.getTime() - due.getTime();
+
+      return Math.max(
+        0,
+        Math.ceil(
+          diff / (1000 * 60 * 60 * 24)
+        )
+      );
+    },
+
+    returnBook(id) {
+      const item = this.circulations.find(
+        c => c.id === id
+      );
+
+      if (
+        !item ||
+        item.status !== 'DIPINJAM'
+      ) {
+        this.showToast(
+          'Data peminjaman tidak ditemukan.'
+        );
+        return;
+      }
+
+      const today = new Date();
+
+      const late = Math.max(
+        0,
+        Math.ceil(
+          (
+            today.getTime() -
+            new Date(item.jatuhTempo).getTime()
+          ) /
+          (1000 * 60 * 60 * 24)
+        )
+      );
+
+      item.status = 'DIKEMBALIKAN';
+      item.tanggalKembali = today.toISOString();
+      item.denda = late * 2000;
+
+      const book = this.books.find(
+        b => b.id === item.bukuId
+      );
+
+      if (book) {
+        book.stok = Math.min(
+          book.total,
+          book.stok + 1
+        );
+      }
+
+      this.saveBooks();
+      this.saveCirculations();
+
+      if (late > 0) {
+        this.showToast(
+          'Buku kembali. Denda: ' +
+          this.rupiah(item.denda)
+        );
+      } else {
+        this.showToast(
+          'Buku berhasil dikembalikan!'
+        );
+      }
+    },
+
+    formatDate(date) {
+      if (!date) return '-';
+
+      return new Date(date).toLocaleDateString(
+        'id-ID',
+        {
+          day: 'numeric',
+          month: 'long',
+          year: 'numeric'
+        }
+      );
+    },
+
+    rupiah(value) {
+      return 'Rp ' +
+        Number(value).toLocaleString('id-ID');
+    },
+
+    showToast(text) {
+      this.toast = text;
+
+      setTimeout(() => {
+        this.toast = '';
+      }, 2800);
+    }
+  };
+}
+</script>
+
+</body>
+</html>
